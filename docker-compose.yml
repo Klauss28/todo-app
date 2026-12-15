@@ -1,0 +1,16 @@
+services:
+  todo:
+    build: .
+    image: todo-app:latest
+    container_name: todo-app
+    restart: unless-stopped
+    ports:
+      - "${TODO_PORT:-8000}:8000"
+    environment:
+      TODO_DB_PATH: /data/todo.db
+      TODO_LOG_LEVEL: ${TODO_LOG_LEVEL:-info}
+    volumes:
+      - todo-data:/data
+
+volumes:
+  todo-data:

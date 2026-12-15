@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.env
+data/
+*.db
+*.db-wal
+*.db-shm
+.todo-cli.json
+
+# Private working notes and backups
+.handoff/
+AGENTS.md
+*.bak*

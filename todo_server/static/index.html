@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1a1336">
+<title>Todo</title>
+<link rel="manifest" href="/static/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="/static/icon-192.png">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Todo">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="stylesheet" href="/static/app.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<!-- Decorative background: neon + pastel synthwave sunset. CSS and inline SVG only, no files, works offline. -->
+<div class="scene" id="scene" aria-hidden="true">
+  <div class="sky"></div>
+  <div class="stars s1"></div>
+  <div class="stars s2"></div>
+  <div class="layer far">
+    <div class="sun-halo"></div>
+    <div class="sun"></div>
+  </div>
+  <div class="layer clouds">
+    <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span><span class="cloud c4"></span>
+  </div>
+  <svg class="layer birds" viewBox="0 0 160 60" fill="none" stroke="#3a2a6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 26 q5 -6 10 0 q5 -6 10 0"/><path d="M44 14 q4 -5 8 0 q4 -5 8 0"/><path d="M70 32 q4 -5 8 0 q4 -5 8 0"/>
+    <path d="M100 12 q3 -4 6 0 q3 -4 6 0"/><path d="M124 26 q3 -4 6 0 q3 -4 6 0"/><path d="M34 46 q3 -4 6 0 q3 -4 6 0"/>
+  </svg>
+  <svg class="layer land" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <filter id="neon" x="-10%" y="-50%" width="120%" height="200%">
+        <feGaussianBlur stdDeviation="3.2" result="b"/>
+        <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <linearGradient id="mtnFar" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#d9b8f0"/><stop offset="1" stop-color="#9c86d6"/>
+      </linearGradient>
+      <linearGradient id="mtnMid" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#8f74d1"/><stop offset="1" stop-color="#5a4aa6"/>
+      </linearGradient>
+      <linearGradient id="mtnNear" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#4c3c94"/><stop offset="1" stop-color="#2b2163"/>
+      </linearGradient>
+      <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffd6c4" stop-opacity="0"/><stop offset=".55" stop-color="#ffc6e8" stop-opacity=".42"/><stop offset="1" stop-color="#ffd6c4" stop-opacity="0"/>
+      </linearGradient>
+      <path id="pine" d="M15 0 L25 26 L20 26 L29 50 L22 50 L31 80 L-1 80 L8 50 L1 50 L10 26 L5 26 Z"/>
+      <pattern id="pinesFar" patternUnits="userSpaceOnUse" x="0" y="300" width="58" height="80">
+        <use href="#pine" fill="#3b2f7a"/><use href="#pine" fill="#3b2f7a" transform="translate(30 18) scale(.78)"/>
+      </pattern>
+      <pattern id="pinesNear" patternUnits="userSpaceOnUse" x="9" y="352" width="44" height="60">
+        <use href="#pine" fill="#1d1546" transform="scale(.82)"/><use href="#pine" fill="#1d1546" transform="translate(22 14) scale(.6)"/>
+      </pattern>
+    </defs>
+    <!-- far ridge: pastel lavender with a cyan neon outline -->
+    <path fill="url(#mtnFar)" d="M0 250 L120 185 L210 228 L330 138 L450 215 L560 168 L700 238 L820 150 L930 208 L1060 118 L1180 198 L1300 158 L1440 215 V420 H0 Z"/>
+    <path class="ridge cyan" fill="none" stroke="#5ff4ff" stroke-width="2" filter="url(#neon)" d="M0 250 L120 185 L210 228 L330 138 L450 215 L560 168 L700 238 L820 150 L930 208 L1060 118 L1180 198 L1300 158 L1440 215"/>
+    <rect x="0" y="236" width="1440" height="70" fill="url(#mist)"/>
+    <!-- middle ridge: violet with a pink neon outline -->
+    <path fill="url(#mtnMid)" d="M0 292 L150 228 L260 276 L400 208 L520 266 L640 246 L760 286 L900 218 L1030 276 L1160 226 L1300 284 L1440 246 V420 H0 Z"/>
+    <path class="ridge pink" fill="none" stroke="#ff6fe0" stroke-width="2" filter="url(#neon)" d="M0 292 L150 228 L260 276 L400 208 L520 266 L640 246 L760 286 L900 218 L1030 276 L1160 226 L1300 284 L1440 246"/>
+    <rect x="0" y="282" width="1440" height="56" fill="url(#mist)"/>
+    <path fill="url(#mtnNear)" d="M0 326 L180 284 L320 316 L470 272 L620 326 L780 300 L940 332 L1100 286 L1260 318 L1440 292 V420 H0 Z"/>
+    <rect x="0" y="300" width="1440" height="80" fill="url(#pinesFar)"/>
+    <rect x="0" y="379" width="1440" height="41" fill="#3b2f7a"/>
+    <rect x="0" y="352" width="1440" height="68" fill="url(#pinesNear)"/>
+    <rect x="0" y="410" width="1440" height="10" fill="#1d1546"/>
+    <!-- a lone figure on a rock, watching the sun go down -->
+    <path fill="#160f38" d="M1072 420 L1088 380 L1112 364 L1150 362 L1176 374 L1192 398 L1198 420 Z"/>
+    <path fill="none" stroke="#ff9ad5" stroke-opacity=".55" stroke-width="1.5" d="M1088 380 L1112 364 L1150 362 L1176 374"/>
+    <g fill="#140d33">
+      <circle cx="1136" cy="338" r="3.4"/>
+      <path d="M1132 342 L1140 342 L1141.5 354 L1140 363 L1137.5 363 L1136 355 L1134.5 363 L1132 363 L1130.5 354 Z"/>
+    </g>
+  </svg>
+  <div class="floor">
+    <div class="grid-plane"></div>
+    <div class="horizon"></div>
+  </div>
+  <div class="vignette"></div>
+</div>
+
+<!-- Sign-in: paste a token once, it stays in this browser's localStorage -->
+<section id="login" class="login hidden" aria-labelledby="loginTitle">
+  <div class="login-card panel">
+    <div class="brand big"><span class="brand-sun" aria-hidden="true"></span><span>Todo</span></div>
+    <h1 id="loginTitle" class="login-title">Sign in</h1>
+    <p>Sign in with your user name and password. The app gets a short-lived key and renews it by itself.</p>
+    <p id="loginMsg" class="form-error" role="alert"></p>
+    <button id="oauthSignIn" type="button" class="btn primary wide">Sign in</button>
+    <details class="token-login">
+      <summary>Use an API token instead</summary>
+      <form id="loginForm">
+        <p>Create one on the server with <code>todo-admin create-token &lt;user&gt;</code>.
+          It is stored only in this browser.</p>
+        <label class="field">
+          <span>API token</span>
+          <input id="tokenInput" type="password" placeholder="todo_..." autocomplete="off" required>
+        </label>
+        <button class="btn wide">Connect with token</button>
+      </form>
+    </details>
+  </div>
+</section>
+
+<div id="shell" class="shell hidden">
+  <aside id="sidebar" class="sidebar panel" aria-label="Navigation">
+    <div class="side-head">
+      <a class="brand" href="#/today"><span class="brand-sun" aria-hidden="true"></span><span>Todo</span></a>
+      <button class="icon-btn only-mobile" id="closeDrawer" type="button" aria-label="Close menu"></button>
+    </div>
+    <nav class="nav" id="smartNav" aria-label="Views"></nav>
+    <div class="nav-section">
+      <span>Projects</span>
+      <button class="icon-btn small" id="newProject" type="button" aria-label="New project" title="New project"></button>
+    </div>
+    <nav class="nav projects" id="projectNav" aria-label="Projects"></nav>
+    <div class="side-foot">
+      <span id="who" class="who"></span>
+      <button class="link-btn" id="logout" type="button" title="Sign out on this browser (ends the sign-in on the server too)">Sign out</button>
+    </div>
+  </aside>
+  <div id="scrim" class="scrim" hidden></div>
+
+  <main id="main" class="main">
+    <div class="main-panel panel">
+      <header class="view-head">
+        <button class="icon-btn only-mobile" id="openDrawer" type="button" aria-label="Open menu"></button>
+        <div class="view-title-wrap">
+          <h1 id="viewTitle" class="view-title" tabindex="-1">Today</h1>
+          <p id="viewSub" class="view-sub"></p>
+        </div>
+        <div class="view-actions" id="viewActions"></div>
+      </header>
+
+      <form id="quickAdd" class="quick-add" autocomplete="off">
+        <span class="qa-plus" aria-hidden="true"></span>
+        <input id="qaInput" maxlength="500" aria-label="Quick add a task"
+               placeholder="Add a task: &quot;Call mum tomorrow #family ~Home&quot; (Enter)">
+        <button class="btn primary" id="qaButton">Add</button>
+        <div id="qaPreview" class="qa-preview" aria-live="polite"></div>
+      </form>
+
+      <div id="searchBar" class="search-bar hidden">
+        <span class="search-icon" aria-hidden="true"></span>
+        <input id="searchInput" type="search" placeholder="Search titles, notes, tags, checklists, projects" aria-label="Search tasks">
+      </div>
+
+      <div id="view" class="view" aria-live="off"></div>
+    </div>
+  </main>
+
+  <aside id="detail" class="detail panel" aria-label="Task details" hidden>
+    <div class="detail-head">
+      <button class="check big" id="dDone" type="button" role="checkbox" aria-checked="false" aria-label="Done"></button>
+      <span id="dProjectChip" class="d-chip"></span>
+      <span class="spacer"></span>
+      <button class="icon-btn" id="dDelete" type="button" aria-label="Delete task" title="Delete task"></button>
+      <button class="icon-btn" id="dClose" type="button" aria-label="Close details" title="Close (Esc)"></button>
+    </div>
+    <div class="detail-body">
+      <textarea id="dTitle" class="d-title" rows="1" maxlength="500" aria-label="Title"></textarea>
+      <div class="d-grid">
+        <label class="field">
+          <span>Due date</span>
+          <input id="dDue" type="date">
+        </label>
+        <label class="field">
+          <span>Project</span>
+          <select id="dProject"></select>
+        </label>
+      </div>
+      <div class="d-quick-dates" role="group" aria-label="Quick due dates">
+        <button type="button" class="chip-btn" data-due="0">Today</button>
+        <button type="button" class="chip-btn" data-due="1">Tomorrow</button>
+        <button type="button" class="chip-btn" data-due="7">Next week</button>
+        <button type="button" class="chip-btn" data-due="">No date</button>
+      </div>
+      <div class="field">
+        <span id="dTagsLabel">Tags</span>
+        <div class="tag-input" id="dTagBox">
+          <input id="dTagInput" aria-labelledby="dTagsLabel" placeholder="Add tag, Enter">
+        </div>
+      </div>
+      <label class="field">
+        <span>Notes</span>
+        <textarea id="dNotes" rows="4" placeholder="Add details, links, thoughts..."></textarea>
+      </label>
+      <div class="field">
+        <span>Checklist <em id="dSubCount"></em></span>
+        <div class="sub-progress"><i id="dSubBar"></i></div>
+        <ul id="dSubs" class="subs"></ul>
+        <form id="dSubForm" class="sub-add">
+          <span class="qa-plus" aria-hidden="true"></span>
+          <input id="dSubInput" maxlength="500" placeholder="Add checklist item" aria-label="Add checklist item">
+        </form>
+      </div>
+      <p id="dMeta" class="d-meta"></p>
+    </div>
+  </aside>
+
+  <nav class="bottom-bar" id="bottomBar" aria-label="Views"></nav>
+</div>
+
+<dialog id="projectDialog" class="dialog panel" aria-labelledby="pdTitle">
+  <form id="projectForm" method="dialog">
+    <h2 id="pdTitle">New project</h2>
+    <label class="field">
+      <span>Name</span>
+      <input id="pdName" maxlength="100" required placeholder="e.g. Job hunt">
+    </label>
+    <fieldset class="field">
+      <legend>Colour</legend>
+      <div class="swatches" id="pdSwatches"></div>
+    </fieldset>
+    <div class="field">
+      <span id="pdIconLabel">Icon <em>(optional)</em></span>
+      <div class="icon-row">
+        <input id="pdIcon" maxlength="8" aria-labelledby="pdIconLabel" placeholder="emoji">
+        <div class="icon-suggest" id="pdIconSuggest"></div>
+      </div>
+    </div>
+    <div class="pd-preview" id="pdPreview" aria-hidden="true"></div>
+    <p id="pdError" class="form-error" role="alert"></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn ghost" value="cancel" id="pdCancel">Cancel</button>
+      <button class="btn primary" id="pdSave" value="save">Create project</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="confirmDialog" class="dialog panel narrow" aria-labelledby="cdTitle">
+  <form method="dialog">
+    <h2 id="cdTitle">Are you sure?</h2>
+    <p id="cdText"></p>
+    <div class="dialog-actions">
+      <button class="btn ghost" value="cancel">Cancel</button>
+      <button class="btn danger" value="ok" id="cdOk">Delete</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+</body>
+</html>

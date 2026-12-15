@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "todo-app"
+version = "1.0.0"
+description = "Self-hosted multi-device to-do service: FastAPI + SQLite REST API, CLI client and web page"
+requires-python = ">=3.11"
+dependencies = ["fastapi>=0.110", "uvicorn[standard]>=0.29", "httpx>=0.27"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+mcp = ["mcp>=2.3"]
+
+[project.scripts]
+todo = "todo_cli.main:main"
+todo-admin = "todo_server.admin:main"
+todo-mcp = "todo_mcp.server:main"
+
+[tool.setuptools]
+packages = ["todo_server", "todo_server.static", "todo_cli", "todo_mcp"]
+
+[tool.setuptools.package-data]
+"todo_server.static" = ["*.html", "*.js", "*.css", "*.webmanifest", "*.png"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning:fastapi.testclient", "ignore:Using `httpx` with `starlette.testclient`"]
