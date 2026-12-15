@@ -190,7 +190,7 @@ label{display:block;font-size:13px;color:#c8b6ff;margin:10px 0 4px}
 input{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:10px;border:1px solid #b26bff88;
 background:#120c2a;color:#fff;font-size:16px}
 .scopes{margin:12px 0;padding:10px 12px;border-radius:10px;background:#120c2a;font-size:14px}
-.row{display:flex;gap:10px;margin-top:18px}button{flex:1;padding:11px;border-radius:10px;border:0;font-size:16px;cursor:pointer}
+.row{display:flex;flex-direction:row-reverse;gap:10px;margin-top:18px}button{flex:1;padding:11px;border-radius:10px;border:0;font-size:16px;cursor:pointer}
 .ok{background:linear-gradient(90deg,#ff4fd8,#b26bff);color:#fff;font-weight:600}.no{background:#2a2050;color:#d8c8ff}
 .err{color:#ff6b8b;font-size:14px;margin:8px 0}
 """
@@ -224,8 +224,9 @@ def _login_form(request_id: str, client_name: str, scope: str, error: str = "", 
         f"value='{html.escape(username)}'>"
         f"<label for='p'>Password</label><input id='p' type='password' name='password' "
         f"autocomplete='current-password' required>"
-        f"<div class='row'><button class='no' name='decision' value='deny' formnovalidate>Cancel</button>"
-        f"<button class='ok' name='decision' value='allow'>Allow</button></div></form>",
+        # Allow comes first: pressing Enter in a field clicks the form's first submit button.
+        f"<div class='row'><button class='ok' name='decision' value='allow'>Allow</button>"
+        f"<button class='no' name='decision' value='deny' formnovalidate>Cancel</button></div></form>",
         401 if error else 200)
 
 
