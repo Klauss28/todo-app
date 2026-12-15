@@ -116,6 +116,16 @@ def test_wrong_password_deny_and_rate_limit(c):
     assert "Too many failed attempts" in r.text
 
 
+def test_enter_key_submits_allow(c):
+    """Browsers click the first submit button when Enter is pressed, so it must be Allow."""
+    _, ch = pkce()
+    page = c.get("/oauth/authorize", params={
+        "response_type": "code", "client_id": register(c), "redirect_uri": REDIRECT,
+        "code_challenge": ch, "code_challenge_method": "S256"})
+    assert page.status_code == 200
+    assert re.findall(r"<button[^>]*value='(\w+)'", page.text) == ["allow", "deny"]
+
+
 def test_unknown_client_or_redirect_never_redirects(c):
     _, ch = pkce()
     base = {"response_type": "code", "code_challenge": ch, "code_challenge_method": "S256"}

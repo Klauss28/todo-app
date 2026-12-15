@@ -365,9 +365,10 @@ proxy such as Caddy). Tailscale traffic is encrypted end to end even over plain 
 already in use) and logs to `data\server.log` and `data\server-out.log`. To run it at every logon:
 
 ```powershell
-Register-ScheduledTask -TaskName "Todo server" -Trigger (New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME) -Action (New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File C:\path\to\todo-app\scripts\start-server.ps1") -Settings (New-ScheduledTaskSettingsSet -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries)
+Register-ScheduledTask -TaskName "Todo server" -Trigger (New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME) -Action (New-ScheduledTaskAction -Execute "conhost.exe" -Argument "--headless powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\path\to\todo-app\scripts\start-server.ps1") -Settings (New-ScheduledTaskSettingsSet -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries)
 ```
 
+`conhost.exe --headless` keeps it windowless; with a visible console, closing the window stops the server.
 Remove it with `Unregister-ScheduledTask -TaskName "Todo server"`.
 
 ## Configuration
