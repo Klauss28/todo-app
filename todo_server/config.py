@@ -7,6 +7,16 @@ from dataclasses import dataclass
 from pathlib import Path
 
 
+def base_dir() -> Path:
+    """Folder that holds `.env` and `data/`: the project folder, whatever the current folder is.
+
+    An install without the source tree (no pyproject.toml next to the package, e.g. Docker)
+    uses the current folder.
+    """
+    root = Path(__file__).resolve().parent.parent
+    return root if (root / "pyproject.toml").is_file() else Path.cwd()
+
+
 def load_dotenv(path: str | os.PathLike = ".env") -> None:
     """Minimal .env loader: KEY=VALUE lines, '#' comments. Never overrides real env vars."""
     p = Path(path)
@@ -31,9 +41,12 @@ class Settings:
 
 
 def get_settings() -> Settings:
-    load_dotenv()
+    base = base_dir()
+    load_dotenv(base / ".env")
+    db_path = os.environ.get("TODO_DB_PATH") or "data/todo.db"
     return Settings(
-        db_path=os.environ.get("TODO_DB_PATH", str(Path("data") / "todo.db")),
+        # A relative path counts from the base folder; an absolute path is kept as it is.
+        db_path=db_path if db_path == ":memory:" else str(base / db_path),
         log_level=os.environ.get("TODO_LOG_LEVEL", "info"),
         public_url=os.environ.get("TODO_PUBLIC_URL", "http://127.0.0.1:8000").rstrip("/"),
     )
