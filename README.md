@@ -9,6 +9,12 @@ LAN or over Tailscale.
 httpx, pytest. Web UI: a small single-page app in vanilla JavaScript and CSS (`index.html`, `app.js`,
 `app.css`), no build step, no external fonts, CDNs or images, so it works offline.
 
+![The Today view with a task open](docs/images/today.png)
+
+<img src="docs/images/phone.png" alt="The Next 7 days view on a phone" width="300">
+
+The tasks in the screenshots are made up.
+
 ## Features
 
 - Tasks have a title, notes, due date, priority 1-4, tags, a done flag, a checklist (subtasks), and created/updated/completed timestamps. Lists ("projects" in the web UI) group tasks and have an optional colour and emoji icon.
