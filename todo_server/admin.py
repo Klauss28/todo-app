@@ -20,7 +20,7 @@ from .security import create_token, set_password
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="todo-admin", description="Server-side admin for the Todo API")
-    parser.add_argument("--db", help="SQLite file (default: $TODO_DB_PATH or data/todo.db)")
+    parser.add_argument("--db", help="SQLite file (default: $TODO_DB_PATH or data/todo.db in the project folder)")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p = sub.add_parser("create-token", help="Create an API token for a user (creates the user if new)")

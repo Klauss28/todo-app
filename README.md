@@ -375,7 +375,7 @@ Remove it with `Unregister-ScheduledTask -TaskName "Todo server"`.
 
 | Variable          | Default        | Used by | Meaning                     |
 |-------------------|----------------|---------|-----------------------------|
-| `TODO_DB_PATH`    | `data/todo.db` | server  | SQLite file                 |
+| `TODO_DB_PATH`    | `data/todo.db` | server  | SQLite file; a relative path counts from the project folder |
 | `TODO_LOG_LEVEL`  | `info`         | server  | reserved for logging        |
 | `TODO_PUBLIC_URL` | `http://127.0.0.1:8000` | server | public base URL: OAuth issuer, `/mcp` resource |
 | `TODO_PORT`       | `8000`         | compose | host port                   |
@@ -383,7 +383,7 @@ Remove it with `Unregister-ScheduledTask -TaskName "Todo server"`.
 | `TODO_TOKEN`      | from config    | CLI     | API token                   |
 | `TODO_CLI_CONFIG` | `~/.todo-cli.json` | CLI | config file path           |
 
-`.env` is read at startup without overriding real environment variables. It is git-ignored, and
+`.env` is read from the project folder at startup, whatever the current folder is, without overriding real environment variables. It is git-ignored, and
 `.env.example` is the template.
 
 ## API overview
